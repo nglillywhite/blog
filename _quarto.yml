@@ -1,0 +1,46 @@
+project:
+  type: website
+  render:
+    - "*.qmd"
+    - "posts/*.ipynb"
+
+website:
+  title: "Paddle Out the Back"
+  description: "Notes on machine learning, computer vision and building in a startup, from Nick Lillywhite in Sydney."
+  site-url: https://nlillywhite.com/
+  favicon: favicon.svg
+  open-graph: true
+  twitter-card: true
+  draft-mode: gone
+  page-navigation: true
+  back-to-top-navigation: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Thoughts
+      - href: learning.qmd
+        text: Learning
+      - href: about.qmd
+        text: About
+    right:
+      - icon: linkedin
+        href: https://www.linkedin.com/in/nicholas-lillywhite/
+        aria-label: LinkedIn
+      - icon: rss
+        href: index.xml
+        aria-label: RSS feed
+  page-footer:
+    left: "© Nick Lillywhite"
+    right: "Written in Jupyter, built with [Quarto](https://quarto.org)."
+
+format:
+  html:
+    theme:
+      light: [cosmo, theme/anthropic-light.scss]
+      dark: [cosmo, theme/anthropic-dark.scss]
+    css: theme/anthropic.css
+    highlight-style: a11y
+    code-copy: true
+    smooth-scroll: true
+    link-external-newwindow: true
+    toc-location: right

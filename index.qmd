@@ -1,0 +1,36 @@
+---
+pagetitle: "Paddle Out the Back"
+listing:
+  contents: posts
+  exclude:
+    categories: "Learning"
+  sort: "date desc"
+  type: default
+  categories: true
+  sort-ui: false
+  filter-ui: false
+  fields: [image, date, reading-time, title, description, categories]
+  feed: true
+
+title-block-banner: false
+---
+
+::: {.home-band}
+![](profile.jpg){fig-alt="Nick Lillywhite"}
+
+# Paddle Out the Back
+
+::: {.tagline}
+Thoughts
+:::
+
+::: {.intro}
+Paddling out is the hard part, but its so worth it. Joining a startup felt the same. But push through and you get out the back, past the breakers, where it's peaceful, exciting, and beautiful. Once you catch your first wave, you'll only ever want more.
+
+These are my thoughts, essays and notes from the paddle out: on machine learning, building in a small company in the startup ecosystem, and learning in public. If you're weighing up the jump, I hope they help you push through the whitewash.
+:::
+
+::: {.links}
+[About](about.qmd)<span class="sep">|</span>[LinkedIn](https://www.linkedin.com/in/nicholas-lillywhite/)<span class="sep">|</span>[RSS](index.xml)
+:::
+:::

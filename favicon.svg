@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Paddle Out the Back</title>
+  <defs>
+    <clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath>
+    <clipPath id="sky"><rect width="64" height="31"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <!-- dawn sky, flat bands -->
+    <rect width="64" height="31" fill="#f7e6c8"/>
+    <rect y="14" width="64" height="17" fill="#f6cf98"/>
+    <rect y="23" width="64" height="8" fill="#f2b072"/>
+    <!-- sun rising out of the sea in the east -->
+    <circle cx="40" cy="31" r="11.5" fill="#e8783f" clip-path="url(#sky)"/>
+    <!-- sea -->
+    <rect y="31" width="64" height="33" fill="#2f8a80"/>
+    <rect y="38" width="64" height="26" fill="#0a6572"/>
+    <!-- sun glitter on the water -->
+    <rect x="33" y="33" width="14" height="1.6" rx="0.8" fill="#f6cf98"/>
+    <rect x="36" y="36" width="8" height="1.4" rx="0.7" fill="#f6cf98"/>
+    <!-- the wave: face, curling lip and foam -->
+    <path d="M-2 64 V50 C6 42 18 38 30 41 C40 44 48 52 66 52 V64 Z" fill="#123653"/>
+    <path d="M-2 50 C6 42 18 38 30 41 C40 44 48 52 66 52 V56 C50 57 40 51 31 47 C22 44 14 46 10 51 Z" fill="#78baa9"/>
+    <path d="M-2 50 C6 42 18 38 30 41 C25 40.5 17 42 13 46.5 C10.5 49.5 11.5 53.5 15 54 C11 55 7 52 8 48.5 C4 50 1 53 -2 56 Z" fill="#faf9f5"/>
+    <path d="M30 41 C40 44 48 52 66 52 V54.5 C49 54.5 40 47.5 30 41 Z" fill="#faf9f5"/>
+  </g>
+</svg>

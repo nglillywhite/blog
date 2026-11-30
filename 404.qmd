@@ -1,0 +1,5 @@
+---
+title: "Page not found"
+---
+
+That page doesn't exist, or it moved when the blog got a new home. Try the [list of posts](index.qmd).

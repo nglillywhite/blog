@@ -1,0 +1,35 @@
+---
+title: "About"
+image: profile.jpg
+about:
+  template: trestles
+  image-shape: round
+  image-width: 14em
+  links:
+    - icon: envelope
+      text: Email
+      href: mailto:nick@nlillywhite.com
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/nicholas-lillywhite/
+---
+
+Hey, I'm Nick. Working on computer vision microscopy at [BioScout](https://bioscout.ai), an agtech startup that monitors airborne crop disease.
+
+Before BioScout I spent about five years at Westpac, starting as a graduate, then moving through data and software engineering. I wrote about the jump from a big bank to a 25-person startup in [Startup Reflections after Two Years](posts/2026-01-17-Startup%20Reflections%20After%202%20Years.ipynb).
+
+## What you'll find here
+
+This blog is where I share my thinking and learning in public. Most of the older posts are notebooks from working through [fast.ai](https://course.fast.ai), written as I went, confusion and all. Newer posts lean more towards what I've learned shipping ML in a small company. Every technical post is a Jupyter notebook, so you can open it in Colab and run the code yourself.
+
+## What I'm working on
+
+- Growing as a technical lead: the measure is whether the people around me get better.
+- Going deeper on the fundamentals through fast.ai Part 2 and [Solve It](https://solve.it.com).
+- Getting out into the Sydney startup scene.
+
+## Say hi
+
+I'd love feedback on anything I've written, or just to hear what you're working on. Email or LinkedIn are best.
+
+Away from a keyboard you'll probably find me surfing, cooking or reading.

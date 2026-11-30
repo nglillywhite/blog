@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nbllm"
+version = "0.1.0"
+description = "Solve It style ask() for plain Jupyter, built on claudette"
+requires-python = ">=3.10"
+dependencies = ["claudette>=0.3.15", "ipython"]
+
+[tool.setuptools]
+py-modules = ["nbllm"]

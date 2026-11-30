@@ -1,0 +1,53 @@
+/*-- scss:defaults --*/
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap");
+
+$body-bg: #1f1e1d;
+$body-color: #ecebe5;
+$headings-color: #faf9f5;
+$primary: #e08a6d;
+$secondary: #a3a29c;
+$link-color: #faf9f5;
+$border-color: #3a3936;
+
+$font-family-sans-serif: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+$headings-font-family: "Hanken Grotesk", system-ui, sans-serif;
+$headings-font-weight: 700;
+$font-size-root: 17px;
+$line-height-base: 1.6;
+
+$navbar-bg: #1f1e1d;
+$navbar-fg: #ecebe5;
+$navbar-hl: #faf9f5;
+$footer-bg: #1f1e1d;
+$code-color: #e6e4dc;
+$code-bg: #30302e;
+$code-block-bg: #262624;
+$code-block-border-color: transparent;
+$toc-active-border: #e08a6d;
+
+/*-- scss:rules --*/
+:root {
+  --ink: #faf9f5;
+  --muted: #a3a29c;
+  --faint: #85847e;
+  --rule: #3a3936;
+  --pill: #2b2a28;
+  --pill-hover: #363532;
+  --accent: #e08a6d;
+  --code-inline: #30302e;
+  --code-block: #262624;
+  --paper: #1f1e1d;
+  --bs-body-bg: #1f1e1d;
+  --bs-body-color: #ecebe5;
+  --bs-emphasis-color: #faf9f5;
+  --bs-secondary-color: #a3a29c;
+  --bs-border-color: #3a3936;
+  --bs-link-color: #faf9f5;
+  --bs-link-color-rgb: 250, 249, 245;
+  --bs-link-hover-color: #e08a6d;
+  --bs-link-hover-color-rgb: 224, 138, 109;
+  --bs-code-color: #e6e4dc;
+  --bs-body-font-family: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-font-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}

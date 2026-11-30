@@ -1,0 +1,56 @@
+/*-- scss:defaults --*/
+// Warm ivory paper, near-black ink, one clay accent. Fonts are free stand-ins:
+// Source Serif 4 for body text, Hanken Grotesk for headings and UI, JetBrains Mono for labels and code.
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap");
+
+$body-bg: #faf9f5;
+$body-color: #141413;
+$headings-color: #141413;
+$primary: #c6613f;          // clay, darkened a touch so links pass contrast on ivory
+$secondary: #5e5d59;
+$link-color: #141413;       // links are ink + underline, accent only on hover
+$border-color: #e3e1d8;
+
+$font-family-sans-serif: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+$headings-font-family: "Hanken Grotesk", system-ui, sans-serif;
+$headings-font-weight: 700;
+$font-size-root: 17px;
+$line-height-base: 1.6;
+
+$navbar-bg: #faf9f5;
+$navbar-fg: #141413;
+$navbar-hl: #141413;
+$footer-bg: #faf9f5;
+$code-color: #30302e;
+$code-bg: #ebe9e0;
+$code-block-bg: #f0eee6;
+$code-block-border-color: transparent;
+$toc-active-border: #c6613f;
+
+/*-- scss:rules --*/
+:root {
+  --ink: #141413;
+  --muted: #5e5d59;
+  --faint: #87867f;
+  --rule: #e3e1d8;
+  --pill: #f0eee6;
+  --pill-hover: #e8e6dc;
+  --accent: #c6613f;
+  --code-inline: #ebe9e0;
+  --code-block: #f0eee6;
+  --paper: #faf9f5;
+  /* Restated as Bootstrap CSS variables so they win over any compiled Sass defaults. */
+  --bs-body-bg: #faf9f5;
+  --bs-body-color: #141413;
+  --bs-emphasis-color: #141413;
+  --bs-secondary-color: #5e5d59;
+  --bs-border-color: #e3e1d8;
+  --bs-link-color: #141413;
+  --bs-link-color-rgb: 20, 20, 19;
+  --bs-link-hover-color: #c6613f;
+  --bs-link-hover-color-rgb: 198, 97, 63;
+  --bs-code-color: #30302e;
+  --bs-body-font-family: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-font-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
