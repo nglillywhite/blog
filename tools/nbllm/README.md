@@ -10,6 +10,23 @@ pip install -e tools/nbllm
 
 It is already installed (editable) in the conda base env, so `import nbllm` works from any notebook, and edits to `nbllm.py` take effect after a kernel restart.
 
+## Start a new post
+
+```bash
+new-post "The 3-Pixel Spore Problem"
+new-post "Attention, from scratch" --learning -c fastai --open
+```
+
+Creates a dated draft in `posts/` with front matter, the `ask()` setup (hidden from the published post), and sections for your question, notes and draft. `--learning` puts it on the Learning page, `-c` adds categories, `-d` sets the description, `--open` opens it in VS Code.
+
+## Start a session
+
+In VS Code, open the notebook and pick the **base** (mambaforge) kernel. For JupyterLab, run this from the repo root in PowerShell (it loads your saved `ANTHROPIC_API_KEY` even in a terminal opened before you set it):
+
+```powershell
+.\tools\nbllm\start-jupyter.ps1 "posts\2026-12-07-The 3-Pixel Spore Problem.ipynb"
+```
+
 ## Use
 
 ```python
@@ -22,6 +39,16 @@ usage()                                         # tokens and estimated US$ for t
 reset()                                         # forget the conversation
 print(context()[0])                             # see exactly what Claude would see
 ```
+
+For longer prompts, make the whole cell the question. `%%ask` must be the cell's first line, and no quotes are needed:
+
+```
+%%ask
+Here's my plan for the experiment.
+What am I missing? One hint, not the answer.
+```
+
+`%ask your question` does the same on one line. Both work like `ask()`: Claude sees the cells above, not below.
 
 Leave a cell out of the context by starting it with `#| ai: skip` or `# noai` (code), or `<!-- noai -->` (markdown). Cells that call `ask()` are left out automatically, because the question and reply are already in the chat history.
 

@@ -171,14 +171,15 @@ def _outputs_text(outputs):
 
 
 def _is_ask_cell(src):
-    "Cells that call ask() are already in the chat history, so leave them out of the context."
+    "Cells that call ask() or %%ask are already in the chat history, so leave them out of the context."
     first = next((l for l in src.strip().splitlines() if l.strip() and not l.lstrip().startswith("#")), "")
-    return bool(re.match(r"\s*(nbllm\.)?ask\s*\(", first))
+    return bool(re.match(r"\s*((nbllm\.)?ask\s*\(|%%?ask\b)", first))
 
 
 def _skipped(src):
-    head = src.lstrip().splitlines()[0].strip().lower() if src.strip() else ""
-    return any(head.startswith(m.lower()) for m in config["skip_markers"])
+    "A skip marker on any of the first few lines (so it can sit under Quarto options like `#| include: false`)."
+    heads = [l.strip().lower() for l in src.lstrip().splitlines()[:3]]
+    return any(h.startswith(m.lower()) for h in heads for m in config["skip_markers"])
 
 
 def _cells_from_file(path, current_src):
@@ -206,7 +207,7 @@ def _cells_from_history(saved_srcs):
     out, seen = [], set(saved_srcs)
     for i, src in enumerate(In[1:-1], start=1):  # In[-1] is the cell running ask()
         s = src.strip()
-        if not s or s in seen or s.startswith("get_ipython().run_line_magic"): continue
+        if not s or s in seen or s.startswith("get_ipython()."): continue  # magics, incl. %%ask
         seen.add(s)
         o = Out.get(i)
         out.append(dict(kind="code", src=src, out=_clip(repr(o), config["max_output_chars"]) if o is not None else "",
@@ -229,7 +230,7 @@ def _fill_outputs_from_kernel(cells):
 
 def _gather():
     ip = _ip()
-    current = ip.user_ns["In"][-1] if ip and ip.user_ns.get("In") else None
+    current = _state.get("current") or (ip.user_ns["In"][-1] if ip and ip.user_ns.get("In") else None)
     path, note = _notebook_path(), ""
     cells = []
     if path:
@@ -279,14 +280,17 @@ def ask(prompt: str, show_context: bool = False):
     header = ("Here are the notebook cells so far" if first else "Notebook cells added or changed since my last question")
     msg = f"{header}:\n\n{ctx}\n\n---\n\nMy question: {prompt}" if ctx.strip() else prompt
     if show_context: print(msg)
-    chat = _chat()
-    r = chat(msg, maxtok=config["max_tokens"], output_config={"effort": config["effort"]})
+    if not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")):
+        raise RuntimeError("nbllm: ANTHROPIC_API_KEY isn't set in this Jupyter session. Set it "
+                           "(see tools/nbllm/README.md), then restart Jupyter.")
+    r = _chat()(msg, maxtok=config["max_tokens"], output_config={"effort": config["effort"]})
+    if getattr(r, "stop_reason", None) == "refusal":
+        display(Markdown("*Claude declined to answer this one.*")); return
+    text = contents(r)
     _state["sent"].update(_key(c) for c in cells)
     _state["calls"] += 1
     if note: print(note)
-    if getattr(r, "stop_reason", None) == "refusal":
-        display(Markdown("*Claude declined to answer this one.*")); return
-    display(Markdown(contents(r) or "*(empty reply)*"))
+    display(Markdown(text or "*(empty reply)*"))
 
 
 def usage():
@@ -300,3 +304,30 @@ def usage():
     print(f"nbllm: {_state['calls']} asks on {config['model']}\n"
           f"  input {u.input_tokens:,} | output {u.output_tokens:,} | cache write {cw:,} | cache read {cr:,}\n"
           f"  estimated cost: US${cost:.4f}")
+
+
+# ---------------------------------------------------------------- %%ask / %ask magics
+def _register_magics():
+    """`%%ask` makes the whole cell your prompt, so you can write several lines without quotes.
+    `%ask question` does the same on one line. (The magic must be the cell's first line.)"""
+    ip = _ip()
+    if ip is None or not hasattr(ip, "register_magic_function"): return
+
+    def _run(saved_src, prompt):
+        _state["current"] = saved_src  # how the cell looks in the .ipynb, so context stops above it
+        try: ask(prompt)
+        finally: _state.pop("current", None)
+
+    def ask_cell(line, cell):
+        if not cell.strip(): print("nbllm: write your question below the %%ask line"); return
+        _run(("%%ask " + line).rstrip() + "\n" + cell, cell.strip())
+
+    def ask_line(line):
+        if not line.strip(): print("nbllm: usage: %ask your question"); return
+        _run("%ask " + line, line.strip())
+
+    ip.register_magic_function(ask_cell, magic_kind="cell", magic_name="ask")
+    ip.register_magic_function(ask_line, magic_kind="line", magic_name="ask")
+
+
+_register_magics()

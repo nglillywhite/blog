@@ -9,5 +9,8 @@ description = "Solve It style ask() for plain Jupyter, built on claudette"
 requires-python = ">=3.10"
 dependencies = ["claudette>=0.3.15", "ipython"]
 
+[project.scripts]
+new-post = "newpost:main"
+
 [tool.setuptools]
-py-modules = ["nbllm"]
+py-modules = ["nbllm", "newpost"]
